@@ -6,6 +6,9 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+const reliefRouter = require("./routes/relief");
+app.use("/relief", reliefRouter);
+
 // health
 app.get("/health", (_req, res) => {
   res.json({ status: "ok", time: new Date().toISOString() });
