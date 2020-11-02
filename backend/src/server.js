@@ -9,6 +9,9 @@ app.use(express.json());
 const reliefRouter = require("./routes/relief");
 app.use("/relief", reliefRouter);
 
+const weatherRouter = require("./routes/weather");
+app.use("/weather", weatherRouter);
+
 // health
 app.get("/health", (_req, res) => {
   res.json({ status: "ok", time: new Date().toISOString() });
