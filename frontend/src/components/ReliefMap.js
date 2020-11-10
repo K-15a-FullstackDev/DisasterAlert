@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
 import L from "leaflet";
 import api from "../api";
+import WeatherCard from "./WeatherCard";
 
 // Fix default marker icons path for CRA
 import iconUrl from "leaflet/dist/images/marker-icon.png";
@@ -21,9 +22,31 @@ function FitToData({ features }) {
   useEffect(() => {
     if (!features?.length) return;
     const bounds = L.latLngBounds(
-      features.map((f) =>
-        L.latLng(f.geometry.coordinates[1], f.geometry.coordinates[0])
-      )
+      features.map((f) => (
+        <Popup>
+          <div style={{ maxWidth: 220 }}>
+            <strong>{p.name || "Relief Location"}</strong>
+            <br />
+            {p.type ? (
+              <>
+                Type: {p.type}
+                <br />
+              </>
+            ) : null}
+            {p.notes ? (
+              <>
+                {p.notes}
+                <br />
+              </>
+            ) : null}
+            <small>
+              {new Date(p.updatedAt || p.createdAt).toLocaleString()}
+            </small>
+            <hr />
+            <WeatherCard lat={lat} lon={lng} />
+          </div>
+        </Popup>
+      ))
     );
     map.fitBounds(bounds.pad(0.2));
   }, [features, map]);
